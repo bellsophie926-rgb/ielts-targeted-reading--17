@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Reading: Passage 3 Authentic Simulator</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --text-main: #333333;
+            --primary-dark: #1e272e;
+            --accent-blue: #0984e3;
+            --correct-green: #00b894;
+            --wrong-red: #d63031;
+            --paper-bg: #ffffff;
+        }
+        body { 
+            font-family: 'Times New Roman', Times, serif; 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 20px; 
+            color: var(--text-main); 
+            line-height: 1.7;
+        }
+        .container { 
+            max-width: 900px; 
+            margin: 0 auto; 
+            background: var(--paper-bg); 
+            padding: 50px 60px; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1); 
+            border-top: 10px solid var(--primary-dark);
+        }
+        h1 { 
+            text-align: center; 
+            font-family: 'Arial', sans-serif;
+            color: var(--primary-dark);
+            border-bottom: 2px solid #dfe6e9;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .diagnostic-note {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 15px 20px;
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 40px;
+            font-size: 15px;
+        }
+        .passage-section {
+            margin-bottom: 60px;
+        }
+        .passage-title {
+            font-family: 'Arial', sans-serif;
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .passage-text {
+            font-size: 17px;
+            text-align: justify;
+            margin-bottom: 40px;
+            border-bottom: 2px dashed #b2bec3;
+            padding-bottom: 30px;
+        }
+        .passage-text p {
+            text-indent: 2.5em;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+        .question-block {
+            font-family: 'Arial', sans-serif;
+            margin-bottom: 35px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid #dfe6e9;
+        }
+        .question-text {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .option {
+            padding: 14px 20px;
+            border: 2px solid #b2bec3;
+            border-radius: 5px;
+            cursor: pointer;
+            background: #fff;
+            transition: all 0.2s;
+            font-size: 15px;
+        }
+        .option:hover {
+            border-color: var(--accent-blue);
+            background: #f1f8ff;
+        }
+        .option.correct {
+            border-color: var(--correct-green);
+            background: #e8f8f5;
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .option.wrong {
+            border-color: var(--wrong-red);
+            background: #fdedec;
+            color: #c0392b;
+        }
+        .option.disabled {
+            pointer-events: none;
+        }
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            background: #fff;
+            border-left: 5px solid #ccc;
+            display: none;
+            font-size: 15px;
+            line-height: 1.6;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📑 IELTS Reading: Full-Length Passage 3 Simulator</h1>
+        <div class="diagnostic-note">
+            <b>老師的叮嚀：</b><br>
+            這三篇文章長度與難度極高，請保持絕對清醒。<br>
+            ⚠️ <b>重點防禦目標：</b> 留意文章中解釋科學原理時使用的<b>「比喻」</b>（如：像護士一樣、像維基百科一樣）。題目問的是科學機制，千萬不要把比喻中的「具體事物」當成真實發生的答案！
+        </div>
+        
+        <div id="app"></div>
+    </div>
+
+    <script>
+        const tests = [
+            {
+                title: "Passage 1: The Subterranean Ecosystem",
+                text: `
+                    <p>For centuries, the predominant paradigm in forestry and botany conceptualized trees as disconnected, solitary individuals locked in a relentless, Darwinian competition for scarce resources such as sunlight, water, and soil nutrients. This perspective, deeply ingrained in the scientific community, dictated forest management practices that favored the systematic culling of weaker saplings to theoretically reduce competitive friction. However, groundbreaking research spearheaded by forest ecologist Dr. Suzanne Simard over the last two decades has systematically dismantled this notion, revealing instead that beneath the forest floor lies an extraordinarily complex and cooperative biological network.</p>
+                    <p>At the heart of this hidden infrastructure is the mycorrhizal network, a symbiotic association between tree roots and extensive webs of fungal mycelium. These microscopic fungal threads effectively act as an auxiliary root system, vastly exponentially increasing the surface area through which trees can absorb water and critical minerals like phosphorus. In exchange, the trees provide the fungi with photosynthesized liquid carbon, a carbohydrate they cannot produce themselves. Yet, the implications of this symbiosis extend far beyond simple mutualism; it facilitates an intricate system of inter-tree communication and resource allocation.</p>
+                    <p>The operational dynamics of this network are frequently likened to a sophisticated triage system in a busy hospital emergency room. Much like a triage nurse who assesses incoming patients and allocates limited medical supplies to those in the most critical condition, the oldest and largest trees in the forest—dubbed 'hub trees'—monitor the chemical signals transmitted through the fungal web. When a neighboring young sapling is severely deprived of sunlight or suffering from acute drought stress, it releases specific chemical distress signals. Upon receiving these cues, the hub trees actively redirect their own surplus carbon, water, and defensive enzymes through the mycelial pathways to the struggling juvenile. This redistribution ensures the survival of the broader ecological community rather than just the fittest individual.</p>
+                    <p>Furthermore, this subterranean web serves as an early warning defense mechanism. When a tree is attacked by pathogenic insects, such as aphids or bark beetles, it sends chemical warnings through the network. Neighboring trees, even those of different species, intercept these messages and proactively upregulate their own production of defensive, insect-repelling chemicals before the threat even reaches them. Ultimately, the discovery of the 'Wood Wide Web' necessitates a profound paradigm shift in how humanity manages and conserves woodland ecosystems, highlighting the fragility of these unseen connections.</p>
+                `,
+                questions: [
+                    {
+                        q: "Question 1: How do 'hub trees' respond when they detect distress signals from neighboring saplings?",
+                        options: [
+                            "A. They act as triage nurses, administering medical treatments to prevent the spread of diseases.",
+                            "B. They compete more aggressively for water to ensure their own survival during droughts.",
+                            "C. They transfer excess essential resources via the fungal network to assist the vulnerable plants."
+                        ],
+                        answer: 2,
+                        explanation: "✅ <b>正確！【破解：字面比喻陷阱】</b><br>這就是妳錯選 C (枯枝) 的同類型陷阱！<br>文章說：<b>Much like a triage nurse who... allocates limited medical supplies... the hub trees... actively redirect their own surplus carbon, water...</b><br>選項 A 直接把比喻的喻體 (triage nurses, medical treatments) 拿來當答案，這是雅思 8分段最愛用的誘餌。科學事實是「轉移剩餘資源 (carbon, water)」，也就是選項 C 的 <b>transfer excess essential resources</b>。"
+                    },
+                    {
+                        q: "Question 2: According to the passage, the traditional approach to forest management was based on the belief that...",
+                        options: [
+                            "A. trees possessed a complex, cooperative subterranean communication system.",
+                            "B. removing weaker trees would minimize the struggle for limited environmental resources.",
+                            "C. fungal mycelium was a pathogenic threat that needed to be systematically eradicated."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【破解：意群轉換與時間錯位】</b><br>題目問的是 <b>traditional approach</b> (傳統方法)。定位到第一段。<br>文章：<b>dictated forest management practices that favored the systematic culling of weaker saplings to theoretically reduce competitive friction.</b><br>選項 B：<b>removing weaker trees</b> = systematic culling of weaker saplings；<b>minimize the struggle for limited environmental resources</b> = reduce competitive friction。<br>如果妳選 A，妳用現在的新發現去回答了「傳統觀念」。"
+                    }
+                ]
+            },
+            {
+                title: "Passage 2: The Constructive Nature of Memory",
+                text: `
+                    <p>In the realm of cognitive psychology, the conventional metaphor for human memory—a meticulously organized tape recorder or a digital hard drive that flawlessly archives daily experiences for later retrieval—has been comprehensively debunked. For decades, the legal system and the general public operated under the assumption that an eyewitness account, if recalled with sufficient confidence and emotional intensity, was an infallible representation of historical truth. However, contemporary neurocognitive research, particularly the pioneering studies conducted by Dr. Elizabeth Loftus, has demonstrated that memory is not a passive receptacle, but rather an active, highly malleable reconstructive process.</p>
+                    <p>The mechanism of memory retrieval is better understood through the analogy of editing a collaborative online encyclopedia, such as Wikipedia. When an individual attempts to recall a specific episodic event, they are not simply hitting a 'play' button. Instead, the brain gathers scattered sensory fragments from various neural networks and pieces them together in real-time. During this vulnerable phase of reconstruction, the memory is highly susceptible to external contamination. If an interviewer introduces misleading information—a phenomenon known as the misinformation effect—or uses suggestive phrasing, the brain will seamlessly weave these new, fabricated details into the original memory fabric. Once the memory is re-saved, or 'reconsolidated,' the individual genuinely believes the altered version is the absolute truth, completely unaware of the neurological editing that has transpired.</p>
+                    <p>This inherent fragility of memory has profound implications, most notably within the criminal justice system. Numerous post-conviction exonerations facilitated by DNA evidence have revealed that faulty eyewitness testimony is the leading cause of wrongful convictions. Despite this overwhelming empirical evidence, courts remain stubbornly reliant on eyewitness confidence as a primary indicator of accuracy. A witness who confidently proclaims, "I will never forget that face," is highly persuasive to a jury, yet neuroscientists assert that the very act of repeatedly recalling and discussing the event with detectives actually corrupts the memory further. Consequently, legal scholars are increasingly advocating for the implementation of blind lineups and the immediate documentation of initial statements to mitigate the irreversible alteration of witnesses' recollections.</p>
+                `,
+                questions: [
+                    {
+                        q: "Question 1: What does the 'collaborative online encyclopedia' analogy illustrate about memory retrieval?",
+                        options: [
+                            "A. Memory retrieval requires individuals to search the internet to fill in missing sensory fragments.",
+                            "B. Memory is a dynamic process where information is assembled and can be easily modified by outside sources.",
+                            "C. Human memories function exactly like a digital hard drive, accurately storing encyclopedic facts."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【破解：比喻陷阱進化版】</b><br>文章用 Wikipedia 的比喻來說明：大腦不是按播放鍵，而是 <b>pieces them together in real-time (實時拼湊)</b> 且 <b>susceptible to external contamination (易受外部污染)</b>。<br>選項 B 精準概括了這個科學事實：<b>assembled (拼湊)</b> 且 <b>modified by outside sources (被外部修改)</b>。<br>如果選 A，妳又中了「字面陷阱」，以為大腦真的去上網搜尋了。如果選 C，那是第一段被 debunked (揭穿/推翻) 的舊觀念。"
+                    },
+                    {
+                        q: "Question 2: According to neuroscientists, what is a paradoxical effect of a witness frequently discussing a crime with detectives?",
+                        options: [
+                            "A. It significantly diminishes their confidence when testifying before a jury.",
+                            "B. It perfectly preserves the sensory fragments by converting them into long-term storage.",
+                            "C. It actually degrades the original accuracy of what they remember."
+                        ],
+                        answer: 2,
+                        explanation: "✅ <b>正確！【破解：絕對詞與正反轉換】</b><br>定位到第三段：<b>the very act of repeatedly recalling and discussing the event with detectives actually corrupts the memory further.</b><br>選項 C：<b>degrades the original accuracy (降低原始準確性)</b> 完美替換 <b>corrupts the memory further (進一步破壞記憶)</b>。<br>🚨 如果選了 B，妳中了絕對詞陷阱 (perfectly preserves)，這完全違反了文章「記憶易受污染」的核心論點。"
+                    }
+                ]
+            },
+            {
+                title: "Passage 3: The Antikythera Mechanism: An Ancient Anomaly",
+                text: `
+                    <p>In the spring of 1901, sponge divers exploring a shipwreck off the coast of the Greek island of Antikythera recovered a heavily encrusted, corroded lump of bronze. Initially overshadowed by the spectacular life-sized marble and bronze statues found alongside it, this unassuming artifact sat largely ignored in the National Archaeological Museum in Athens for decades. It was not until the 1950s, when British science historian Derek J. de Solla Price began utilizing early X-ray technologies to peer beneath its calcified exterior, that the true, staggering complexity of the object—now known as the Antikythera Mechanism—was gradually unveiled.</p>
+                    <p>The mechanism is widely considered the world's first analog computer, a device of such astonishing mechanical sophistication that it predates comparable European clockwork technology by more than a millennium. Constructed around 150 BCE, the device comprises an intricate arrangement of at least thirty precisely cut bronze gears, housed within a wooden frame roughly the size of a shoebox. A user would turn a hand crank on the side, which engaged the main drive wheel. This action, functioning much like the complex gear train in a modern mechanical wristwatch, simultaneously calculated and displayed the positions of the sun, the moon, the lunar phases, and even predicted eclipses with astonishing precision based on the Babylonian Saros cycle.</p>
+                    <p>The existence of the Antikythera Mechanism has forced historians to radically reassess the technological capabilities of the Hellenistic world. Prior to its decipherment, the prevailing historical narrative suggested that ancient Greek engineering was primarily theoretical, focused on abstract mathematics and geometry rather than advanced practical mechanics. While ancient texts by Cicero briefly alluded to such planetariums built by Archimedes, they were long dismissed by modern scholars as mythological exaggerations. The physical reality of the mechanism, however, proves that Hellenistic craftsmen possessed a profound understanding of applied kinematics. The mystery that currently confounds archaeologists is not how it worked, but rather why this extraordinary technological trajectory seemingly vanished, leaving no evolutionary mechanical descendants until the emergence of astronomical clocks in 14th-century Europe.</p>
+                `,
+                questions: [
+                    {
+                        q: "Question 1: The operation of the Antikythera Mechanism is compared to a 'modern mechanical wristwatch' to demonstrate...",
+                        options: [
+                            "A. that the ancient Greeks used it primarily to tell the time of day during long sea voyages.",
+                            "B. the complex interaction of its internal components when driven by manual input.",
+                            "C. how modern clockmakers completely stole their designs from Hellenistic artifacts."
+                        ],
+                        answer: 1,
+                        explanation: "✅ <b>正確！【破解：比喻目的題】</b><br>文章說：<b>A user would turn a hand crank... functioning much like the complex gear train in a modern mechanical wristwatch, simultaneously calculated...</b><br>這個比喻是為了說明其「內部齒輪聯動的複雜性」。選項 B (the complex interaction of its internal components) 是正解。<br>如果選 A，又是字面陷阱！手錶是用來看時間的，但文章明確說這個機器的功能是算太陽、月亮、日食，不是用來看幾點鐘的。"
+                    },
+                    {
+                        q: "Question 2: Before the true function of the mechanism was understood, modern scholars generally believed that...",
+                        options: [
+                            "A. ancient Greek engineering was largely restricted to theoretical mathematics.",
+                            "B. Archimedes had successfully built numerous practical mechanical planetariums.",
+                            "C. the bronze statues found in the shipwreck were entirely mythological fakes."
+                        ],
+                        answer: 0,
+                        explanation: "✅ <b>正確！【破解：時間錯位與從句解析】</b><br>定位第三段：<b>Prior to its decipherment (在其被破譯之前), the prevailing historical narrative suggested that ancient Greek engineering was primarily theoretical, focused on abstract mathematics...</b><br>選項 A 完美同義替換：<b>restricted to theoretical mathematics</b> = <b>primarily theoretical, focused on abstract mathematics</b>。<br>如果選 B，剛好與文章相反。文章說學者們過去認為西塞羅的記載是 <b>dismissed... as mythological exaggerations (被當作神話誇大而駁回)</b>。"
+                    }
+                ]
+            }
+        ];
+
+        const app = document.getElementById('app');
+
+        tests.forEach((test, testIndex) => {
+            const section = document.createElement('div');
+            section.className = 'passage-section';
+
+            const title = document.createElement('div');
+            title.className = 'passage-title';
+            title.innerText = test.title;
+
+            const textDiv = document.createElement('div');
+            textDiv.className = 'passage-text';
+            textDiv.innerHTML = test.text;
+
+            section.appendChild(title);
+            section.appendChild(textDiv);
+
+            test.questions.forEach((qObj, qIndex) => {
+                const qBlock = document.createElement('div');
+                qBlock.className = 'question-block';
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerText = qObj.q;
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+
+                qObj.options.forEach((optText, optIndex) => {
+                    const btn = document.createElement('div');
+                    btn.className = 'option';
+                    btn.innerText = optText;
+
+                    btn.onclick = () => {
+                        // 鎖定所有選項
+                        Array.from(optionsDiv.children).forEach(child => {
+                            child.classList.remove('correct', 'wrong');
+                            child.classList.add('disabled');
+                        });
+                        
+                        feedback.style.display = 'block';
+                        
+                        if (optIndex === qObj.answer) {
+                            btn.classList.add('correct');
+                            feedback.style.borderLeftColor = 'var(--correct-green)';
+                            feedback.innerHTML = qObj.explanation;
+                        } else {
+                            btn.classList.add('wrong');
+                            optionsDiv.children[qObj.answer].classList.add('correct');
+                            feedback.style.borderLeftColor = 'var(--wrong-red)';
+                            feedback.innerHTML = "❌ <b>妳的心魔又出現了！請仔細看解析：</b><br><br>" + qObj.explanation;
+                        }
+                    };
+                    optionsDiv.appendChild(btn);
+                });
+
+                qBlock.appendChild(qText);
+                qBlock.appendChild(optionsDiv);
+                qBlock.appendChild(feedback);
+                section.appendChild(qBlock);
+            });
+
+            app.appendChild(section);
+        });
+    </script>
+</body>
+</html>
